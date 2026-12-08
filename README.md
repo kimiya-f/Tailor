@@ -65,9 +65,10 @@ Open **http://localhost:3000** in Chrome. Voice input works in Chrome and Safari
 ## How to use it
 
 1. **Upload and paste.** Choose your resume as a Word file (`.docx`) and paste the full job description. Click **Check my fit**.
+   - No resume handy? Use **`sample-resume.docx`** in this folder. It's a made-up person (Jordan Rivera) in the format Tailor expects.
 2. **See your fit.** You get a score out of 100, how each part was scored, and questions about your gaps. Then choose **Tailor my resume** or **Skip this job**.
 3. **Add context.** Answer the gap questions by talking or typing:
-   - For a detail about a job on your resume, name the job first: `At PwC: I ran weekly sprint planning.`
+   - For a detail about a job on your resume, name the job first: `At Brightline Bank: I ran weekly sprint planning.`
    - For a job that isn't on your resume, say it's a new role and give the company, title, dates and what you did.
    - **Re-check my fit** re-scores you with your answers and explains what changed.
 4. **Review.** Three columns:
@@ -110,6 +111,7 @@ lib/docx.js        reads and edits the Word file
 agents/            the four agents and their instructions
 public/            the web page (HTML, CSS, JavaScript)
 test/              terminal tests, no browser needed
+sample-resume.docx a made-up resume to try Tailor with
 ```
 
 ### Terminal tests
@@ -124,6 +126,7 @@ npm run test-agents -- "/path/to/your resume.docx"   # runs all the agents and p
 ## Limits
 
 - Only Word files (`.docx`) are supported. To use a PDF resume, save it as Word first.
+- Your resume should be laid out like `sample-resume.docx`: company line, then title and dates, then bullets.
 - Bullets must be real Word bullet points, not typed dashes.
 - Adding or swapping a job needs a section heading that contains "Experience" and uses Word's **Heading 1** style.
 - You can add one new job per download.
