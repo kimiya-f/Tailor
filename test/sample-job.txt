@@ -1,0 +1,14 @@
+Product Manager, AI Experiences
+
+We're looking for a product manager to lead AI-powered features in our consumer app.
+
+Requirements:
+- 3+ years of product management experience
+- Experience shipping AI or machine learning features
+- Strong collaboration with engineering and design
+- Comfortable with SQL and product analytics
+- Experience running A/B tests
+
+Nice to have:
+- Consumer product experience
+- Background in user research or HCI

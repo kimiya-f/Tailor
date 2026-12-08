@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailor</title>
+  <!-- font: dm sans for everything -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- left side panel: name, a drawn resume, and the steps as a tracker -->
+  <aside class="side">
+    <header>
+      <h1>Tailor</h1>
+      <p class="tagline">Tailor your resume to a job without losing your formatting.</p>
+      <p id="mode-badge" class="mode-badge" hidden></p>
+    </header>
+
+    <!-- a drawn resume: one bullet is being rewritten and checked. decoration only. -->
+    <div class="art" aria-hidden="true">
+      <div class="sheet back"></div>
+      <div class="sheet front">
+        <div class="ln name"></div>
+        <div class="ln contact"></div>
+        <div class="ln heading"></div>
+        <div class="ln company"></div>
+        <div class="bul"><i></i><div class="ln"></div></div>
+        <div class="bul"><i></i><div class="ln mid"></div></div>
+        <div class="bul changed"><i></i>
+          <div>
+            <div class="ln old"></div>
+            <div class="ln new"></div>
+          </div>
+        </div>
+        <div class="ln company"></div>
+        <div class="bul"><i></i><div class="ln mid"></div></div>
+        <div class="bul"><i></i><div class="ln short"></div></div>
+      </div>
+      <p class="chip chip-rewriter">Rewriter</p>
+      <p class="chip chip-reviewer">Reviewer: passed</p>
+    </div>
+
+    <!-- how to use tailor, as steps. the step you're on is highlighted. -->
+    <nav class="tracker" aria-label="How to use Tailor">
+      <ol>
+        <li data-step="1"><strong>Upload and paste</strong><span>Your Word resume and the job description. Tailor rates your fit.</span></li>
+        <li data-step="2"><strong>See your fit</strong><span>A score with the reasons. Then tailor it or skip the job.</span></li>
+        <li data-step="3"><strong>Add context</strong><span>Name the role first: "At PwC: ..." For a job that isn't on your resume, give the company, title and dates.</span></li>
+        <li data-step="4"><strong>Review</strong><span>Approve or reject stronger bullets, new bullets, and a new job.</span></li>
+        <li data-step="5"><strong>Download</strong><span>A Word file with your formatting kept.</span></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- step 1: resume + job -->
+    <section id="start-section" aria-labelledby="start-heading">
+      <h2 id="start-heading">1. Your resume and the job</h2>
+      <div class="start-grid">
+        <!-- your resume is read as soon as you choose it -->
+        <form id="upload-form" class="upload-box">
+          <!-- a small drawn document, decoration only -->
+          <div class="doc-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><span>.docx</span></div>
+          <label for="resume-file">Word resume</label>
+          <p class="hint">Drag your resume here, or choose the file. Tailor keeps its exact formatting.</p>
+          <input type="file" id="resume-file" accept=".docx" required>
+          <p id="upload-status" class="status" role="status"></p>
+        </form>
+
+        <form id="job-form">
+          <label for="job-text">Job description</label>
+          <textarea id="job-text" rows="9" required placeholder="Paste the full job posting here: responsibilities, requirements and nice-to-haves."></textarea>
+          <button type="submit">Check my fit</button>
+        </form>
+      </div>
+      <p id="fit-status" class="status" role="status"></p>
+      <div id="fit-progress" class="progress" hidden></div>
+    </section>
+
+    <!-- step 2: fit report from the fit assessor agent -->
+    <section id="fit-section" aria-labelledby="fit-heading" hidden>
+      <h2 id="fit-heading" tabindex="-1">2. Your fit</h2>
+      <div class="fit-score">
+        <p id="fit-percent" class="fit-percent"></p>
+        <p id="fit-label" class="fit-label"></p>
+      </div>
+      <p id="fit-warning" class="fit-warning" hidden>This is a stretch. You can still tailor your resume if you think you're a fit.</p>
+
+      <!-- after "re-check my fit": what your answers changed, and why -->
+      <div id="fit-changes" class="fit-changes" hidden>
+        <h3>What changed after your answers</h3>
+        <p id="fit-change-summary" class="fit-change-summary"></p>
+        <ul id="fit-change-list"></ul>
+      </div>
+
+      <h3>How it was scored</h3>
+      <ul id="fit-breakdown" class="breakdown"></ul>
+
+      <h3>Questions about your gaps</h3>
+      <ul id="fit-gaps"></ul>
+
+      <div class="choices">
+        <button type="button" id="continue-btn">Tailor my resume</button>
+        <button type="button" id="skip-btn" class="secondary">Skip this job</button>
+      </div>
+    </section>
+    <!-- preview of step 2, shown until it's ready -->
+    <div class="upcoming" aria-hidden="true">
+      <p class="upcoming-title">2. Your fit</p>
+      <p>A fit score out of 100, how each part was scored, and questions about your gaps.</p>
+    </div>
+
+    <!-- step 3: the user's own input, by voice or typing -->
+    <section id="answers-section" aria-labelledby="answers-heading" hidden>
+      <h2 id="answers-heading" tabindex="-1">3. Tell Tailor why you're a fit</h2>
+      <p>Answer any of the gap questions above, out loud or by typing. Tailor only uses what's in your resume and what you say here.</p>
+      <ul class="hint tips">
+        <li>Adding to a role on your resume? Name it first: "At PwC: ..."</li>
+        <li>Have a job that isn't on your resume? Say it's a new role and include the company, title, dates and skills. Tailor will suggest bullets for it, and you can add it as a new job in step 4.</li>
+      </ul>
+
+      <div class="mic-row">
+        <button type="button" id="mic-btn" class="secondary" aria-pressed="false">Start talking</button>
+        <p id="mic-status" class="status" role="status"></p>
+      </div>
+      <!-- words appear here live while you talk, then move into the box -->
+      <p id="mic-live" class="mic-live" aria-hidden="true"></p>
+
+      <label for="answers-text">Your answers</label>
+      <textarea id="answers-text" rows="6"></textarea>
+
+      <div class="choices">
+        <button type="button" id="tailor-btn">Write my rewrites</button>
+        <button type="button" id="recheck-btn" class="secondary">Re-check my fit with my answers</button>
+      </div>
+      <p id="tailor-status" class="status" role="status"></p>
+      <div id="tailor-progress" class="progress" hidden></div>
+    </section>
+    <!-- preview of step 3 -->
+    <div class="upcoming" aria-hidden="true">
+      <p class="upcoming-title">3. Tell Tailor why you're a fit</p>
+      <p>Answer the gap questions by talking or typing. Add details about any role, or a job that isn't on your resume.</p>
+    </div>
+
+    <!-- step 4: review what the agents produced, in three columns -->
+    <section id="review-section" class="review-section" aria-labelledby="review-heading" hidden>
+      <div class="review-head">
+        <h2 id="review-heading" tabindex="-1">4. Review and build your resume</h2>
+        <p id="review-summary" class="review-summary"></p>
+      </div>
+
+      <div class="columns">
+        <!-- column 1: rewrites of bullets already on the resume -->
+        <div class="column" id="col-rewrites" role="region" aria-labelledby="col1-heading">
+          <div class="column-head">
+            <h3 id="col1-heading">Stronger current bullets</h3>
+            <p id="col1-count" class="column-count"></p>
+          </div>
+          <div class="column-tools">
+            <p class="hint">Accept, edit or reject each one.</p>
+            <button type="button" id="accept-all-btn" class="secondary small">Accept all</button>
+          </div>
+          <p id="rewrite-empty" class="empty" hidden>No rewrites for this job.</p>
+          <ol id="rewrite-list" class="card-list"></ol>
+        </div>
+
+        <!-- column 2: new bullets for jobs already on the resume -->
+        <div class="column" id="col-extras" role="region" aria-labelledby="col2-heading">
+          <div class="column-head">
+            <h3 id="col2-heading">New bullets for current jobs</h3>
+            <p id="col2-count" class="column-count"></p>
+          </div>
+          <div class="column-tools">
+            <p class="hint">From your answers. Accept one to add it under that job.</p>
+            <button type="button" id="accept-extras-btn" class="secondary small">Accept all</button>
+          </div>
+          <p id="extra-empty" class="empty" hidden>Nothing new for your current jobs. Name the job in your answers ("At PwC: ...") to get bullets here.</p>
+          <ol id="extra-list" class="card-list"></ol>
+        </div>
+
+        <!-- column 3: a job that isn't on the resume, or one to swap in -->
+        <div class="column" id="col-job" role="region" aria-labelledby="col3-heading">
+          <div class="column-head">
+            <h3 id="col3-heading">New job</h3>
+            <p id="col3-count" class="column-count"></p>
+          </div>
+          <p id="job-found" class="hint" hidden></p>
+          <p id="job-empty" class="empty" hidden>No new job found in your answers.</p>
+
+          <!-- company, title, dates and where it goes -->
+          <div id="job-details" class="job-details" hidden>
+            <label for="new-company">Company and location</label>
+            <input type="text" id="new-company" placeholder="e.g. Ford Motor Company, Dearborn, MI">
+            <div class="two-up">
+              <div>
+                <label for="new-title">Job title</label>
+                <input type="text" id="new-title" placeholder="e.g. Operations Analyst">
+              </div>
+              <div>
+                <label for="new-dates">Dates</label>
+                <input type="text" id="new-dates" placeholder="e.g. May 2022- Dec 2022">
+              </div>
+            </div>
+            <label for="job-action">Where it goes</label>
+            <select id="job-action"></select>
+          </div>
+
+          <div id="new-job-preview" class="new-job-preview" hidden>
+            <p class="small-label">Bullets (you can edit them)</p>
+            <p id="new-job-review" class="review"></p>
+            <ol id="new-job-bullets" class="plain-list"></ol>
+            <div class="job-more">
+              <button type="button" id="add-bullet-btn" class="link-btn">+ Add a bullet</button>
+              <button type="button" id="more-context-btn" class="link-btn" aria-controls="job-box">Add more details and rewrite</button>
+            </div>
+            <div class="choices">
+              <button type="button" id="add-job-btn">Add this job</button>
+              <button type="button" id="skip-job-btn" class="secondary">Don't add it</button>
+            </div>
+          </div>
+
+          <!-- shows once the job is added, so you know it will be in the download -->
+          <div id="job-added" class="job-added" hidden>
+            <p id="job-added-text" role="status"></p>
+            <button type="button" id="remove-job-btn" class="link-btn">Remove it</button>
+          </div>
+
+          <!-- write a job yourself: describe it, the job writer drafts bullets -->
+          <button type="button" id="job-toggle" class="link-btn" aria-expanded="false" aria-controls="job-box">Add or swap a job yourself</button>
+          <div id="job-box" class="job-box" hidden>
+            <label for="new-description" id="description-label">What did you do there?</label>
+            <div class="mic-row">
+              <button type="button" id="job-mic-btn" class="secondary small" aria-pressed="false">Start talking</button>
+              <p id="job-mic-status" class="status" role="status"></p>
+            </div>
+            <p id="job-mic-live" class="mic-live" aria-hidden="true"></p>
+            <textarea id="new-description" rows="4"></textarea>
+            <button type="button" id="write-job-btn">Write bullets for this job</button>
+          </div>
+          <p id="job-status" class="status" role="status"></p>
+          <div id="job-progress" class="progress" hidden></div>
+        </div>
+      </div>
+
+      <!-- download sits at the bottom, after you've made your choices -->
+      <div class="download-area">
+        <button type="button" id="download-btn">Download resume (.docx)</button>
+        <p id="download-status" class="status" role="status"></p>
+      </div>
+    </section>
+    <!-- preview of step 4 -->
+    <div class="upcoming" aria-hidden="true">
+      <p class="upcoming-title">4. Review and build your resume</p>
+      <p>Approve stronger bullets, new bullets and a new job, then download your Word file.</p>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

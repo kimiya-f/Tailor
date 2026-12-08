@@ -1,0 +1,20 @@
+{
+  "name": "tailor",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test-docx": "node test/try-docx.js",
+    "test-agents": "node --env-file-if-exists=.env test/try-agents.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "express": "^4.21.2",
+    "jszip": "^3.10.1",
+    "multer": "^2.0.2",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

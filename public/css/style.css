@@ -1,0 +1,1155 @@
+/* =====================================================================
+   tailor styles: calm, simple, sage as the accent color
+   ===================================================================== */
+
+/* colors in one place so they're easy to change.
+   text colors on these backgrounds pass wcag aa contrast. */
+:root {
+  --bg: #f6f6f3;
+  --card: #ffffff;
+  --panel: #fafaf8;         /* columns and inner boxes */
+  --border: #e2e4dd;
+  --border-strong: #c9cfc6;
+  --text: #1d231f;
+  --muted: #59625b;
+  --sage: #8fa98f;
+  --sage-pale: #eef3ec;
+  --sage-dark: #3e5c46;     /* buttons, links */
+  --sage-darker: #2f4a37;   /* hover */
+  --focus: #c9a227;         /* gold focus ring, easy to see */
+  --strong: #2f6b3f;
+  --partial: #8a5f12;
+  --stretch: #9c3838;
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+/* ---- page layout: side panel on the left, your steps on the right ---- */
+body {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+main {
+  padding: 28px 36px 60px;
+  min-width: 0;
+}
+
+/* steps 1 to 3 stay a comfortable reading width, centered in the space */
+main > section,
+main > .upcoming {
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* the side panel stays put while you scroll */
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 36px 30px 28px;
+  background: var(--sage-dark);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: #fff;
+}
+
+.tagline {
+  margin: 4px 0 10px;
+  color: #d9e4d6;
+}
+
+/* ---- the drawn resume ---- */
+.art {
+  position: relative;
+  height: 250px;
+  margin: 0 8px;
+}
+
+.sheet {
+  position: absolute;
+  width: 190px;
+  height: 236px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.sheet.back {
+  left: 70px;
+  top: 10px;
+  transform: rotate(6deg);
+  background: #dfe8dc;
+}
+
+.sheet.front {
+  left: 24px;
+  top: 0;
+  transform: rotate(-3deg);
+  padding: 18px 16px;
+  box-sizing: border-box;
+}
+
+.ln {
+  height: 5px;
+  border-radius: 3px;
+  background: #d8ddd6;
+  margin-bottom: 7px;
+}
+
+.ln.name { width: 55%; height: 9px; background: var(--sage-dark); }
+.ln.contact { width: 80%; height: 4px; margin-bottom: 12px; }
+.ln.heading { width: 40%; height: 6px; background: #9fb39f; margin-bottom: 9px; }
+.ln.company { width: 62%; height: 6px; background: #8c968e; margin-top: 4px; }
+.ln.mid { width: 82%; }
+.ln.short { width: 60%; }
+
+.bul {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.bul > i {
+  width: 4px;
+  height: 4px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #8c968e;
+  flex-shrink: 0;
+}
+
+.bul > .ln,
+.bul > div {
+  flex: 1;
+}
+
+/* the bullet being rewritten: old line crossed out, new line in sage */
+.bul.changed .ln.old {
+  width: 90%;
+  height: 4px;
+  background: #e2b4ae;
+  margin-bottom: 4px;
+}
+
+.bul.changed .ln.new {
+  width: 96%;
+  height: 6px;
+  background: #6f9a72;
+  animation: grow 3s ease-in-out infinite;
+  transform-origin: left;
+}
+
+@keyframes grow {
+  0% { transform: scaleX(0); }
+  35%, 100% { transform: scaleX(1); }
+}
+
+/* little labels pointing at the rewrite */
+.chip {
+  position: absolute;
+  margin: 0;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.chip-rewriter {
+  left: 0;
+  top: 104px;
+  background: #fbf0d0;
+  color: #6b4f00;
+}
+
+.chip-reviewer {
+  right: 0;
+  top: 150px;
+  background: #fff;
+  color: var(--strong);
+}
+
+/* ---- the step tracker ---- */
+.tracker ol {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+}
+
+.tracker li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 14px 38px;
+  color: #c4d2c1;
+}
+
+/* the numbered circle */
+.tracker li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #9fb39f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* the line between circles */
+.tracker li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 11.5px;
+  top: 28px;
+  bottom: 4px;
+  width: 1px;
+  background: #6f8a74;
+}
+
+.tracker strong {
+  display: block;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* the details only show for the step you're on, to keep it short */
+.tracker span {
+  display: none;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.tracker li.current span {
+  display: block;
+  color: #e3ece0;
+}
+
+.tracker li.current::before {
+  background: #fff;
+  border-color: #fff;
+  color: var(--sage-dark);
+}
+
+.tracker li.done::before {
+  content: "✓";
+  background: #6f9a72;
+  border-color: #6f9a72;
+  color: #fff;
+}
+
+.tracker li.done strong {
+  color: #c4d2c1;
+}
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+
+h2:focus,
+h2:focus-visible {
+  outline: none; /* headings get focus only so screen readers jump to them */
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 18px 0 6px;
+}
+
+/* each step is a card */
+section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin: 16px 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin: 12px 0 5px;
+}
+
+input[type="file"] {
+  font: inherit;
+}
+
+textarea,
+input[type="text"],
+select {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+textarea:hover,
+input[type="text"]:hover,
+select:hover {
+  border-color: var(--sage);
+}
+
+/* ---- buttons ---- */
+button {
+  display: block; /* each button on its own line unless inside .choices */
+  margin-top: 12px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--sage-dark);
+  border: 1px solid var(--sage-dark);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  background: var(--sage-darker);
+  border-color: var(--sage-darker);
+}
+
+/* white buttons, for less important actions */
+button.secondary {
+  color: var(--text);
+  background: #fff;
+  border-color: var(--border-strong);
+}
+
+button.secondary:hover {
+  background: var(--sage-pale);
+  border-color: var(--sage);
+}
+
+button.small {
+  padding: 5px 12px;
+  font-size: 0.87rem;
+  margin-top: 6px;
+}
+
+/* looks like a link */
+button.link-btn {
+  background: none;
+  border: none;
+  color: var(--sage-dark);
+  padding: 4px 0;
+  margin-top: 8px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+}
+
+button.link-btn:hover {
+  background: none;
+  color: var(--sage-darker);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 4px 0;
+}
+
+/* hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* anything marked hidden stays hidden, even buttons */
+[hidden] {
+  display: none !important;
+}
+
+/* ---- sample vs real ai label in the header ---- */
+.mode-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.mode-badge.sample { background: #fbf0d0; color: #6b4f00; }
+.mode-badge.real { background: #d6e6d3; color: var(--sage-darker); }
+
+.tips {
+  padding-left: 18px;
+}
+
+/* ---- progress box: spinner + steps + timer ---- */
+.progress {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.progress-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-current {
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+}
+
+.progress-timer {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 2px solid #d5ddd2;
+  border-top-color: var(--sage-dark);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.progress-steps {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0 30px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.progress-steps li::before {
+  content: "✓ ";
+  color: var(--strong);
+  font-weight: 700;
+}
+
+/* ---- the fit score ---- */
+.fit-score {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.fit-percent {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.fit-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+#fit-section[data-level="strong"] .fit-percent,
+#fit-section[data-level="strong"] .fit-label { color: var(--strong); }
+#fit-section[data-level="partial"] .fit-percent,
+#fit-section[data-level="partial"] .fit-label { color: var(--partial); }
+#fit-section[data-level="stretch"] .fit-percent,
+#fit-section[data-level="stretch"] .fit-label { color: var(--stretch); }
+
+.fit-warning {
+  background: #f8ecea;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/* what changed after a re-check */
+.fit-changes {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 2px 16px 8px;
+  margin: 12px 0;
+}
+
+.fit-changes ul {
+  padding-left: 18px;
+  margin: 6px 0;
+}
+
+.fit-changes li {
+  margin-bottom: 4px;
+}
+
+.fit-changes li.up strong {
+  color: var(--strong);
+}
+
+.fit-changes li.same {
+  color: var(--muted);
+}
+
+.fit-change-summary {
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+/* ---- category bars ---- */
+.breakdown {
+  list-style: none;
+  padding: 0;
+}
+
+.breakdown li {
+  margin-bottom: 14px;
+}
+
+.breakdown-top {
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.bar {
+  height: 6px;
+  background: #e6e9e3;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--sage-dark);
+}
+
+/* ---- voice input ---- */
+.mic-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.mic-row button {
+  margin-top: 0;
+}
+
+.mic-row .status {
+  margin: 0;
+}
+
+/* red with a soft pulse while the mic is on */
+button.listening {
+  color: #fff;
+  background: var(--stretch);
+  border-color: var(--stretch);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+button.listening:hover {
+  background: #842e2e;
+  border-color: #842e2e;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(156, 56, 56, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(156, 56, 56, 0); }
+}
+
+/* the words you're saying right now, before they land in the box */
+.mic-live {
+  min-height: 1.5em;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+
+/* =====================================================================
+   step 4: three columns
+   ===================================================================== */
+
+/* step 4 uses the full width so three columns fit */
+main > .review-section {
+  max-width: none;
+}
+
+.review-head {
+  margin-bottom: 14px;
+}
+
+.review-summary {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* the download bar under the three columns */
+.download-area {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.download-area button {
+  margin-top: 0;
+}
+
+.download-area .status {
+  margin: 0;
+}
+
+/* a quick highlight when "tailor my resume" jumps you to step 3 */
+section.flash {
+  animation: flash 1.6s ease-out;
+}
+
+@keyframes flash {
+  0% { box-shadow: 0 0 0 4px var(--focus); }
+  100% { box-shadow: 0 0 0 4px rgba(201, 162, 39, 0); }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.column {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px 14px;
+  transition: opacity 0.2s;
+}
+
+.column-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.column-head h3 {
+  margin: 0;
+}
+
+.column-count {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.column-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.column-tools button {
+  margin: 6px 0;
+  flex-shrink: 0;
+}
+
+/* a finished column fades back, but you can still change things in it */
+.column.done {
+  opacity: 0.55;
+}
+
+.column.done:hover,
+.column.done:focus-within {
+  opacity: 1;
+}
+
+.column.done .column-count {
+  color: var(--strong);
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 12px 0 4px;
+}
+
+/* the cards scroll inside their column, so the page stays short */
+.card-list {
+  list-style: none;
+  padding: 0 4px 0 0;
+  margin: 8px 0 0;
+  max-height: calc(100vh - 240px);
+  overflow-y: auto;
+}
+
+/* ---- one card ---- */
+.rewrite {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px 12px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+
+.rewrite.accepted {
+  border-color: var(--strong);
+  box-shadow: inset 3px 0 0 var(--strong);
+}
+
+.rewrite.rejected {
+  opacity: 0.6;
+}
+
+.rewrite.working {
+  opacity: 0.7;
+}
+
+.rewrite .choices button {
+  margin-top: 8px;
+  padding: 5px 12px;
+  font-size: 0.87rem;
+}
+
+.rewrite .choices .link-btn {
+  margin-left: auto;
+  padding: 5px 0;
+}
+
+.rewrite button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+}
+
+.small-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 2px 0 2px;
+}
+
+.original {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* the reviewer's result: a small tag plus a short note */
+.review {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.tag.passed,
+.tag.revised { background: var(--sage-pale); color: var(--strong); }
+.tag.fixed { background: #eef0f6; color: #34466b; }
+.tag.flag { background: #fbefdc; color: #7a4a0c; }
+
+.revise-box {
+  border-top: 1px dashed var(--border-strong);
+  margin-top: 8px;
+  padding-top: 2px;
+}
+
+.revise-box label {
+  font-weight: 500;
+}
+
+/* ---- new job column ---- */
+.two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.plain-list {
+  padding-left: 20px;
+  margin: 6px 0 0;
+}
+
+.plain-list li {
+  margin-bottom: 6px;
+}
+
+.new-job-preview {
+  margin-top: 12px;
+}
+
+.job-box {
+  border-top: 1px dashed var(--border-strong);
+  margin-top: 6px;
+}
+
+.job-added {
+  border: 1px solid var(--strong);
+  background: var(--sage-pale);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-top: 12px;
+}
+
+.job-added p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--strong);
+}
+
+/* medium screens: a slimmer side panel */
+@media (max-width: 1250px) {
+  body {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .side {
+    padding: 28px 22px;
+  }
+
+  .art {
+    transform: scale(0.85);
+    transform-origin: left top;
+    height: 215px;
+  }
+
+  main {
+    padding: 24px;
+  }
+}
+
+/* narrow screens: panel on top, columns stack, no inner scrolling */
+@media (max-width: 1000px) {
+  body {
+    display: block;
+  }
+
+  .side {
+    position: static;
+    height: auto;
+  }
+
+  .art {
+    display: none;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .card-list {
+    max-height: none;
+  }
+
+  .review-head {
+    flex-direction: column;
+  }
+
+}
+
+/* respect people who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  button.listening,
+  .bul.changed .ln.new,
+  section.flash {
+    animation: none;
+  }
+}
+
+/* numbers line up with the top of each bullet box */
+.plain-list textarea {
+  vertical-align: top;
+}
+
+/* ---- step 1: resume on the left, job description on the right ---- */
+.start-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 20px;
+  align-items: stretch; /* the resume box is as tall as the job box */
+}
+
+.start-grid label {
+  margin-top: 0;
+}
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 20px;
+  background: var(--panel);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.upload-box.dragging {
+  background: var(--sage-pale);
+  border-color: var(--sage-dark);
+}
+
+.upload-box.loaded {
+  border-style: solid;
+  border-color: var(--strong);
+}
+
+.upload-box.loaded .status {
+  color: var(--strong);
+  font-weight: 600;
+}
+
+/* the small drawn document */
+.doc-icon {
+  position: relative;
+  width: 58px;
+  height: 72px;
+  margin-bottom: 12px;
+  padding: 12px 10px 0;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(47, 74, 55, 0.08);
+}
+
+.doc-icon i {
+  display: block;
+  height: 3px;
+  margin-bottom: 5px;
+  border-radius: 2px;
+  background: #d5dbd2;
+}
+
+.doc-icon i:first-child {
+  width: 60%;
+  background: var(--sage-dark);
+}
+
+.doc-icon span {
+  position: absolute;
+  right: -10px;
+  bottom: 6px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--sage-dark);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.upload-box input[type="file"] {
+  margin-top: 10px;
+  max-width: 100%;
+}
+
+/* ---- faded previews of the steps you haven't reached yet ---- */
+.upcoming {
+  display: none;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 16px 24px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+/* only shows while its real step is still hidden */
+section[hidden] + .upcoming {
+  display: block;
+}
+
+.upcoming p {
+  margin: 0;
+}
+
+.upcoming-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 4px !important;
+}
+
+@media (max-width: 1000px) {
+  .start-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- a decided card shrinks to one line ---- */
+.decided-line {
+  display: none;
+}
+
+.rewrite.decided > * {
+  display: none;
+}
+
+.rewrite.decided > .decided-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rewrite.decided {
+  padding: 8px 12px;
+  background: var(--panel);
+}
+
+.decided-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.decided-line .link-btn {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.tag.rejected { background: #f3e5e3; color: #8a3232; }
+
+/* a finished column stays grayed out */
+.column.done,
+.column.done:hover,
+.column.done:focus-within {
+  opacity: 1;
+  background: #eef0ec;
+}
+
+.column.done .column-head h3,
+.column.done .column-tools .hint {
+  color: var(--muted);
+}
+
+.column.done .column-count {
+  color: #fff;
+  background: var(--strong);
+  padding: 1px 8px;
+  border-radius: 4px;
+}
+
+.column.done .column-tools button {
+  display: none;
+}
+
+/* ---- new job: add / remove bullets ---- */
+.plain-list li {
+  position: relative;
+}
+
+.small-link {
+  margin-top: 2px !important;
+  font-size: 0.82rem;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+}
+
+.job-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-bottom: 4px;
+}
+
+.job-more .link-btn {
+  margin-top: 2px;
+}
