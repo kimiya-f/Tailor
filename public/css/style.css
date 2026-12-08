@@ -84,6 +84,7 @@ h1 {
   position: relative;
   height: 250px;
   margin: 0 8px;
+  flex-shrink: 0; /* short windows: the panel scrolls instead of squashing the drawing */
 }
 
 .sheet {
@@ -900,6 +901,7 @@ section.flash {
   }
 
   .art {
+    margin: 0;
     transform: scale(0.85);
     transform-origin: left top;
     height: 215px;
