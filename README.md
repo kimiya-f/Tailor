@@ -2,6 +2,8 @@
 
 Tailor rewrites your resume for one job without changing its formatting.
 
+**Try it online:** https://tailor-o73x.onrender.com (free sample mode with example AI results. The first load can take about a minute while the free server wakes up.)
+
 You upload your Word resume and paste a job description. Four AI agents work with you to:
 
 - rate how well you fit the job
