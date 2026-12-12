@@ -1,0 +1,14 @@
+# render.yaml: tells render.com how to put tailor online.
+# the public link runs in free sample mode, so no api key is used online.
+services:
+  - type: web
+    name: tailor
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: USE_SAMPLE
+        value: "true"
+      - key: NODE_VERSION
+        value: "22.12.0"
